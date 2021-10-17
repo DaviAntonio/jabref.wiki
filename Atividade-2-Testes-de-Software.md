@@ -1,0 +1,21 @@
+# Decisões e condições de org.jabref.logic.bibtex.comparator.BibStringDiff.equals()
+
+| Decisão (linha) | Condição                                              | Situação para verdadeiro                                                                                                  | Situação para falso                                                                       |
+|-----------------|-------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------|
+| 94              | `this == other`                                       | Os objetos são os mesmos (possuem os mesmos endereços)                                                                    | Os objetos não são os mesmos (possuem endereços diferentes)                               |
+| 97              | `other == null`                                       | O objeto a ser comparado é nulo                                                                                           | O objeto a ser comparado não é nulo                                                       |
+| 97              | `getClass() != other.getClass()`                      | As classes dos objetos são diferentes                                                                                     | As classes dos objetos são as mesmas                                                      |
+| 102             | `Objects.equals(newString, that.newString)`           | Ambos objetos são nulos ou o método newString.equals(that.newString), da classe BibtexString retorna verdadeiro           | O método newString.equals(that.newString), da classe BibtexString retorna falso           |
+| 102             | `Objects.equals(originalString, that.originalString)` | Ambos objetos são nulos ou o método originalString.equals(that.originalString), da classe BibtexString retorna verdadeiro | O método originalString.equals(that.originalString), da classe BibtexString retorna falso |
+
+# Casos de teste
+
+| Caso de teste | Entradas                                                                                                                                                                                        | Saídas Esperadas |
+|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------|
+| 1             | `BibStringDiff(new BibtexString("name", "content"), new BibtexString("name", "content"))`                                                                                                       | `true`           |
+| 2             | `BibStringDiff(new BibtexString("name", "content"), new BibtexString("name", "content")), null`                                                                                                 | `false`          |
+| 3             | `BibStringDiff(new BibtexString("name", "content"), new BibtexString("name", "content")), Integer 1`                                                                                            | `false`          |
+| 4             |  `BibStringDiff(new BibtexString("oname", "ocontent"), new BibtexString("nname", "ncontent")), BibStringDiff(new BibtexString("oname1", "ocontent1"), new BibtexString("nname1", "ncontent1"))` | `false`          |
+| 5             | `BibStringDiff(new BibtexString("oname", "ocontent"), new BibtexString("nname", "ncontent")), BibStringDiff(new BibtexString("oname", "ocontent"), new BibtexString("nname1", "ncontent1"))`    | `false`          |
+| 6             | `BibStringDiff(new BibtexString("oname", "ocontent"), new BibtexString("nname", "ncontent")), BibStringDiff(new BibtexString("oname1", "ocontent1"), new BibtexString("nname", "ncontent"))`    | `false`          |
+| 7             | `BibStringDiff(new BibtexString("oname", "ocontent"), new BibtexString("nname", "ncontent")), BibStringDiff(new BibtexString("oname", "ocontent"), new BibtexString("nname", "ncontent"))`      | `true`           |
